@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f6f7f5; --fg: #1c2421; --sub: #5b6762; --accent: #0b6e4f; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #141917; --fg: #e8eeeb; --sub: #9aa8a2; --accent: #5cc79f; }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh; display: grid; align-items: center; padding: 2rem;
+      background: var(--bg); color: var(--fg);
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6; word-break: keep-all;
+    }
+    main { width: 100%; max-width: 36rem; margin: 0 auto; }
+    h1 { font-size: clamp(2rem, 7vw, 3.25rem); line-height: 1.2; margin-bottom: 1rem; }
+    p { color: var(--sub); font-size: 1.0625rem; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>안녕하세요</h1>
+    <p>페이지가 정상적으로 열렸습니다.</p>
+  </main>
+</body>
+</html>

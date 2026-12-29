@@ -33,3 +33,17 @@ resource "aws_s3_bucket_policy" "static_web_public_read" {
   })
   depends_on = [aws_s3_bucket.static_web, aws_s3_bucket_public_access_block.static_web]
 }
+
+
+resource "aws_s3_bucket_website_configuration" "static_web" {
+  bucket = aws_s3_bucket.static_web.id
+
+  index_document {
+    suffix = "index.html"
+  }
+
+  error_document {
+    key = "error.html"
+  }
+
+}
