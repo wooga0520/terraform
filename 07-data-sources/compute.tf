@@ -17,7 +17,7 @@
 data "aws_ami" "ubuntu" {
   most_recent = true
   owners      = ["099720109477"] # Canonical(Ubuntu 제작사) 계정
-  
+
   filter {
     name   = "name"
     values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
@@ -33,7 +33,12 @@ data "aws_caller_identity" "current" {}
 
 data "aws_region" "current" {}
 
-
+data "aws_vpc" "prod_vpc" {
+  # 매칭이 안될 시 에러 발생
+  tags = {
+    Env = "Prod"
+  }
+}
 
 output "ubuntu_name_data" {
   value = data.aws_ami.ubuntu
@@ -47,7 +52,9 @@ output "aws_region" {
   value = data.aws_region.current
 }
 
-
+output "aws_vpc_id" {
+  value = data.aws_vpc.prod_vpc.id
+}
 
 
 # Multi Region 사용시
